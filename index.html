@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>✨ Joyeux Anniversaire Mon Amour ✨</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(145deg, #ffdde1 0%, #f9c9e2 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .page.hidden-page {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #page1 {
+            background: radial-gradient(circle at 30% 10%, #fff0f5, #ffe0f0);
+            z-index: 10;
+        }
+
+        #page2 {
+            background: linear-gradient(125deg, #0a0510, #1a0b1a);
+            z-index: 5;
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        /* حاوية الصور المتطايرة */
+        .floating-photo {
+            position: absolute;
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 100;
+            animation: floatAround 15s infinite ease-in-out;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .floating-photo:hover {
+            transform: scale(1.1) rotate(3deg);
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4));
+        }
+
+        .floating-photo img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* أحجام مختلفة للصور */
+        .floating-photo.small img { width: 120px; height: 120px; }
+        .floating-photo.medium img { width: 170px; height: 170px; }
+        .floating-photo.large img { width: 220px; height: 220px; }
+
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -40px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-20px, -70px) rotate(-3deg);
+            }
+            75% {
+                transform: translate(40px, -30px) rotate(4deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        /* تأثير إضافي لظهور الصور */
+        @keyframes photoAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-180deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .photo-appear {
+            animation: photoAppear 0.6s ease-out forwards;
+        }
+
+        .page1-content {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            z-index: 5;
+        }
+
+        .timer-wrapper {
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 80px;
+            padding: 1rem 2rem;
+            box-shadow: 0 20px 35px rgba(255, 105, 180, 0.2);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 215, 225, 0.8);
+        }
+
+        .countdown {
+            font-family: 'Poppins', monospace;
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #ff4d6d, #ffb3c6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .timer-label {
+            font-size: 1rem;
+            color: #d43f6b;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .cake-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0 20px;
+            transform: scale(1.1);
+        }
+
+        .cake {
+            position: relative;
+            width: 280px;
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.2));
+        }
+
+        .layer-bottom { width: 260px; height: 70px; background: linear-gradient(145deg, #f5a97f, #e89363); border-radius: 18px; margin: 0 auto; position: relative; top: 20px; box-shadow: 0 8px 0 #b35f2e; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; }
+        .layer-middle { width: 210px; height: 60px; background: linear-gradient(145deg, #fbc4a0, #f5af7c); border-radius: 18px; margin: 0 auto; position: relative; top: -10px; box-shadow: 0 6px 0 #c86f3a; }
+        .layer-top { width: 160px; height: 55px; background: linear-gradient(145deg, #ffcfae, #fdbe8c); border-radius: 18px; margin: 0 auto; position: relative; top: -30px; box-shadow: 0 6px 0 #cd7e48; }
+        .frosting { position: absolute; width: 100%; height: 18px; background: #fff0e0; border-radius: 30px; top: -8px; left: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        .candle {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 50px;
+            background: linear-gradient(90deg, #fff5b0, #ffe0a3);
+            border-radius: 10px 10px 4px 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 15;
+        }
+        .wick { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 3px; height: 12px; background: #6b4c3b; border-radius: 2px; }
+        .flame {
+            position: absolute; top: -25px; left: 50%; transform: translateX(-50%);
+            width: 22px; height: 30px; background: radial-gradient(circle, #ffaa33, #ff5e00);
+            border-radius: 80% 15% 70% 30%; filter: blur(0.8px); box-shadow: 0 0 15px #ff7b2c;
+            animation: flicker 0.2s infinite alternate; z-index: 20;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; width: 22px; height: 30px;}
+            100% { transform: translateX(-50%) scale(1.08); opacity: 1; width: 26px; height: 34px; background: radial-gradient(circle, #ffcc55, #ff6600);}
+        }
+
+        .romantic-text {
+            margin-top: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #c43a6b;
+            background: rgba(255,255,240,0.5);
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            backdrop-filter: blur(3px);
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: 0;
+            pointer-events: none;
+            font-size: 1.8rem;
+            z-index: 100;
+            animation: flyUp 5s linear forwards;
+            filter: drop-shadow(0 0 4px #ff4d6d);
+        }
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(25deg); opacity: 0; }
+        }
+
+        .love-message {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 2rem 1.8rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,200,0.3);
+            position: relative;
+            z-index: 50;
+        }
+        .love-message h1 { font-family: 'Dancing Script', cursive; font-size: 3.2rem; color: #ffd966; }
+        .love-message p { font-size: 1.2rem; color: #fff0e0; line-height: 1.6; margin: 20px 0; }
+        
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 300;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.2s;
+            font-weight: bold;
+        }
+        .music-btn:hover { background: #e6395c; transform: scale(1.05); }
+        
+        @media (max-width: 650px) {
+            .countdown { font-size: 2.2rem; letter-spacing: 4px; }
+            .layer-bottom { width: 200px; }
+            .layer-middle { width: 160px; }
+            .layer-top { width: 120px; }
+            .candle { height: 40px; top: -50px; }
+            .flame { top: -22px; width: 18px; height: 26px;}
+            .floating-photo img { width: 100px; height: 100px; }
+            .floating-photo.small img { width: 80px; height: 80px; }
+            .floating-photo.medium img { width: 120px; height: 120px; }
+            .floating-photo.large img { width: 150px; height: 150px; }
+        }
+        .heart-note { position: absolute; bottom: 15px; left: 0; right: 0; text-align: center; font-size: 0.7rem; color: #e683a3; }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+    <div class="page1-content">
+        <div class="timer-wrapper">
+            <div class="countdown" id="countdownDisplay">23:59:55</div>
+            <div class="timer-label">⏳ العداد يتزايد نحو منتصف الليل ⌛</div>
+        </div>
+        <div class="cake-container">
+            <div class="cake">
+                <div class="layer-bottom"><div class="frosting"></div></div>
+                <div class="layer-middle"><div class="frosting"></div></div>
+                <div class="layer-top"><div class="frosting"></div></div>
+                <div class="candle"><div class="wick"></div><div class="flame"></div></div>
+            </div>
+        </div>
+        <div class="romantic-text"><i class="fas fa-heart" style="color:#ff4d6d;"></i> Ma douce étoile <i class="fas fa-heart" style="color:#ff4d6d;"></i></div>
+        <div class="heart-note">✨ كل ثانية تقربنا من منتصف الليل السعيد ✨</div>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page hidden-page">
+    <canvas id="fireworksCanvas"></canvas>
+    <div id="floatingPhotosContainer" style="position: relative; width: 100%; height: 100%; min-height: 100vh;">
+        <!-- الصور ستظهر هنا بشكل متحرك -->
+    </div>
+    <div class="love-message">
+        <h1>🌹 À l'amour de ma vie 🌹</h1>
+        <p>
+            Mon cœur explose de gratitude depuis que tu existes dans ma vie. <br>
+            Chaque jour à tes côtés est un trésor, un doux rêve éveillé. <br><br>
+            Je suis tellement <strong>chanceux(se)</strong> de t'avoir, ma belle. Tu es la lumière, la joie, <br>
+            la raison de mes sourires les plus sincères. <br><br>
+            💫 <strong>Joyeux Anniversaire, mon amour !</strong> 💫<br>
+            Je te souhaite une vie douce, épanouie, remplie de rires, de sérénité et de bonheur infini. <br>
+            Merci d'illuminer mes jours... Je t'aime plus que les mots ne peuvent l'exprimer. 🌺
+        </p>
+        <i class="fas fa-heart" style="font-size: 2.2rem; color:#ffd966;"></i>
+    </div>
+    <button id="musicToggleBtn" class="music-btn"><i class="fas fa-music"></i> Activer la musique</button>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // عداد تصاعدي: يبدأ من 23:59:55 ثم يزيد حتى يصل إلى 00:00:00
+    // --------------------------------------------------------------
+    let currentSeconds = 23 * 3600 + 59 * 60 + 55;
+    const targetSeconds = 0;
+    let countUpInterval = null;
+    let heartsInterval = null;
+    let isTransitionDone = false;
+    
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const countdownElement = document.getElementById('countdownDisplay');
+    
+    function formatTime(secs) {
+        let h = Math.floor(secs / 3600);
+        let m = Math.floor((secs % 3600) / 60);
+        let s = secs % 60;
+        h = h % 24;
+        return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+    
+    function updateCountUp() {
+        if (currentSeconds === targetSeconds) {
+            if (countUpInterval) clearInterval(countUpInterval);
+            if (heartsInterval) clearInterval(heartsInterval);
+            if (!isTransitionDone) transitionToPage2();
+            return;
+        }
+        
+        currentSeconds = (currentSeconds + 1) % (24 * 3600);
+        countdownElement.innerText = formatTime(currentSeconds);
+        
+        if (currentSeconds === targetSeconds && !isTransitionDone) {
+            if (countUpInterval) clearInterval(countUpInterval);
+            if (heartsInterval) clearInterval(heartsInterval);
+            transitionToPage2();
+        }
+    }
+    
+    // --------------------------------------------------------------
+    // الصور المتطايرة والمتحركة في كل الصفحة (بدون عناوين)
+    // --------------------------------------------------------------
+    const photosList = [
+        "images/photo1.jpeg",
+        "images/photo2.jpg",
+        "images/photo3.jpeg",
+        "images/photo4.jpeg",
+        "images/photo5.jpg",
+        "images/photo6.JPG",
+        "images/photo7.JPG",
+        "images/photo8.JPG",
+        "images/photo9.JPG",
+        "images/photo_5832352751323647497_y.jpg",
+        "images/photo_5832352751323647498_y.jpg",
+        "images/photo_5832352751323647499_y.jpg",
+        "images/photo_5832352751323647500_y.jpg",
+        "images/photo_5832352751323647501_y.jpg",
+        "images/photo_5832352751323647502_y.jpg",
+        "images/photo_5832352751323647503_y.jpg",
+        "images/photo_5832352751323647504_y.jpg",
+        "images/photo_5832352751323647505_y.jpg",
+        "images/photo_5832352751323647506_y.jpg",
+        "images/photo_5832352751323647507_y.jpg",
+        "images/photo_5832352751323647508_y.jpg",
+        "images/photo_5832352751323647509_y.jpg",
+        "images/photo_5832352751323647510_y.jpg",
+        "images/photo_5832352751323647511_y.jpg",
+        "images/photo_5832352751323647512_y.jpg",
+        "images/photo_5832352751323647513_y.jpg",
+        "images/photo_5832352751323647513_y.jpg",
+    ];
+    
+    let floatingPhotosInterval = null;
+    let existingPhotos = [];
+    
+    function createFloatingPhoto(imageUrl, sizeType = 'medium') {
+        const container = document.getElementById('floatingPhotosContainer');
+        if (!container) return;
+        
+        const photoDiv = document.createElement('div');
+        photoDiv.className = `floating-photo ${sizeType} photo-appear`;
+        
+        // موقع عشوائي في الصفحة
+        const randomX = Math.random() * (window.innerWidth - 250);
+        const randomY = Math.random() * (window.innerHeight - 250);
+        
+        photoDiv.style.position = 'absolute';
+        photoDiv.style.left = randomX + 'px';
+        photoDiv.style.top = randomY + 'px';
+        
+        // سرعة حركة عشوائية مختلفة لكل صورة
+        const duration = 12 + Math.random() * 8;
+        photoDiv.style.animation = `floatAround ${duration}s infinite ease-in-out`;
+        photoDiv.style.animationDelay = Math.random() * 5 + 's';
+        
+        const img = document.createElement('img');
+        img.src = imageUrl;
+        img.alt = "souvenir";
+        img.loading = 'lazy';
+        
+        photoDiv.appendChild(img);
+        
+        // إضافة تأثير عند النقر على الصورة
+        photoDiv.addEventListener('click', () => {
+            photoDiv.style.transform = 'scale(1.2) rotate(5deg)';
+            setTimeout(() => {
+                photoDiv.style.transform = '';
+            }, 300);
+        });
+        
+        container.appendChild(photoDiv);
+        existingPhotos.push(photoDiv);
+        
+        // إزالة الصورة بعد 20 ثانية لتجديد المكان
+        setTimeout(() => {
+            if (photoDiv && photoDiv.remove) {
+                photoDiv.style.animation = 'photoAppear 0.3s reverse forwards';
+                setTimeout(() => {
+                    if (photoDiv.remove) photoDiv.remove();
+                    existingPhotos = existingPhotos.filter(p => p !== photoDiv);
+                }, 300);
+            }
+        }, 20000);
+    }
+    
+    function startFloatingPhotos() {
+        // إنشاء 20 صورة متحركة في البداية
+        for (let i = 0; i < 27; i++) {
+            setTimeout(() => {
+                const randomPhoto = photosList[Math.floor(Math.random() * photosList.length)];
+                const sizes = ['small', 'medium', 'large'];
+                const randomSize = sizes[Math.floor(Math.random() * sizes.length)];
+                createFloatingPhoto(randomPhoto, randomSize);
+            }, i * 200);
+        }
+        
+        // إضافة صور جديدة كل 3 ثوانٍ
+        floatingPhotosInterval = setInterval(() => {
+            if (isTransitionDone && !page2.classList.contains('hidden-page')) {
+                const randomPhoto = photosList[Math.floor(Math.random() * photosList.length)];
+                const sizes = ['small', 'medium', 'large'];
+                const randomSize = sizes[Math.floor(Math.random() * sizes.length)];
+                createFloatingPhoto(randomPhoto, randomSize);
+            }
+        }, 2500);
+    }
+    
+    // --------------------------------------------------------------
+    // الألعاب النارية والمفرقعات (مضاعفة الكمية)
+    // --------------------------------------------------------------
+    const canvas = document.getElementById('fireworksCanvas');
+    let ctx = null;
+    let particles = [];
+    let animationId = null;
+    let fireworksActive = false;
+    
+    function resizeCanvas() {
+        if (canvas) {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+    }
+    
+    class Particle {
+        constructor(x, y, color) {
+            this.x = x;
+            this.y = y;
+            this.color = color || `hsl(${Math.random() * 360}, 100%, 60%)`;
+            this.size = Math.random() * 5 + 2;
+            this.speedX = (Math.random() - 0.5) * 8;
+            this.speedY = (Math.random() - 0.5) * 8 - 3;
+            this.gravity = 0.2;
+            this.alpha = 1;
+            this.decay = 0.015 + Math.random() * 0.02;
+        }
+        update() {
+            this.speedY += this.gravity;
+            this.x += this.speedX;
+            this.y += this.speedY;
+            this.alpha -= this.decay;
+            return this.alpha > 0;
+        }
+        draw(ctx) {
+            ctx.save();
+            ctx.globalAlpha = this.alpha;
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+    
+    function createFirework(x, y) {
+        const colors = ['#ff4d6d', '#ffb347', '#ff69b4', '#ffd966', '#ff7b89', '#a0e7ff', '#c084fc', '#00ffcc', '#ff0066', '#ffff00'];
+        const particleCount = 80; // أكثر من السابق
+        for (let i = 0; i < particleCount; i++) {
+            let col = colors[Math.floor(Math.random() * colors.length)];
+            particles.push(new Particle(x, y, col));
+        }
+    }
+    
+    function randomFirework() {
+        if (!fireworksActive) return;
+        // مفرقعات أكثر: ننشئ 2-3 ألعاب نارية في نفس الوقت أحياناً
+        const fireworkCount = Math.random() > 0.5 ? 2 : 1;
+        for (let f = 0; f < fireworkCount; f++) {
+            setTimeout(() => {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height * 0.7 + 30;
+                createFirework(x, y);
+            }, f * 100);
+        }
+        setTimeout(randomFirework, Math.random() * 800 + 300);
+    }
+    
+    function animateFireworks() {
+        if (!ctx || !fireworksActive) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length-1; i >= 0; i--) {
+            const p = particles[i];
+            const alive = p.update();
+            p.draw(ctx);
+            if (!alive) particles.splice(i,1);
+        }
+        animationId = requestAnimationFrame(animateFireworks);
+    }
+    
+    function startFireworks() {
+        if (fireworksActive) return;
+        fireworksActive = true;
+        resizeCanvas();
+        ctx = canvas.getContext('2d');
+        animateFireworks();
+        randomFirework();
+        // إطلاق دفعة أولى قوية
+        for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                if (fireworksActive) {
+                    createFirework(Math.random() * canvas.width, Math.random() * canvas.height * 0.5 + 50);
+                }
+            }, i * 150);
+        }
+    }
+    
+    function burstSuperConfetti() {
+        const colors = ['#ff4d6d', '#ffb3c6', '#ffd966', '#ffb347', '#6a4e9b', '#ff0066', '#00ffcc', '#ffaa44'];
+        const confettiCount = 300; // كمية كبيرة من المفرقعات
+        
+        for (let i = 0; i < confettiCount; i++) {
+            setTimeout(() => {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + '%';
+                conf.style.top = Math.random() * 100 + '%';
+                conf.style.width = Math.random() * 12 + 6 + 'px';
+                conf.style.height = Math.random() * 12 + 6 + 'px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                conf.style.pointerEvents = 'none';
+                conf.style.zIndex = '9999';
+                conf.style.opacity = '0.9';
+                conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                conf.style.animation = `flyConfetti ${Math.random() * 2 + 1.5}s ease-out forwards`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 2000);
+            }, i * 10);
+        }
+        
+        if (!document.querySelector('#confettiKeyframe')) {
+            const style = document.createElement('style');
+            style.id = 'confettiKeyframe';
+            style.innerHTML = `
+                @keyframes flyConfetti {
+                    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+                    100% { transform: translate(${Math.random() * 200 - 100}px, ${Math.random() * 500 + 200}px) rotate(360deg); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+    
+    // --------------------------------------------------------------
+    // الموسيقى
+    // --------------------------------------------------------------
+        // --------------------------------------------------------------
+       // --------------------------------------------------------------
+    // الموسيقى - مع رابط مباشر جاهز
+    // --------------------------------------------------------------
+    let audio = null;
+    let musicEnabled = false;
+    const musicBtn = document.getElementById('musicToggleBtn');
+    
+    function initMusic() {
+        // استخدام رابط مباشر لأغنية Happy Birthday Tropical House
+        // المصدر: free-stock-music.com (ترخيص CC BY 3.0 - استخدام مجاني مع الإشارة للمصدر)
+        audio = new Audio('birthday.mp3');
+        
+        audio.loop = true;     // تكرار الأغنية
+        audio.volume = 0.6;    // مستوى الصوت
+        
+        musicBtn.addEventListener('click', () => {
+            if (audio) {
+                if (musicEnabled) {
+                    audio.pause();
+                    musicBtn.innerHTML = '<i class="fas fa-music"></i> 🎵 تشغيل الموسيقى';
+                    musicEnabled = false;
+                } else {
+                    audio.play().catch(e => {
+                        console.log("⚠️ تحتاج إلى الضغط مرة أخرى للتشغيل");
+                        // تجربة رابط بديل
+                        audio.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3';
+                        audio.play();
+                    });
+                    musicBtn.innerHTML = '<i class="fas fa-stop"></i> 🎵 إيقاف الموسيقى';
+                    musicEnabled = true;
+                }
+            }
+        });
+        
+        // تشغيل عند أول نقرة على الصفحة (للتغلب على قيود المتصفح)
+        document.body.addEventListener('click', function firstClick() {
+            if (!musicEnabled && audio) {
+                audio.play().catch(e => {});
+                musicEnabled = true;
+                musicBtn.innerHTML = '<i class="fas fa-stop"></i> 🎵 إيقاف الموسيقى';
+            }
+            document.body.removeEventListener('click', firstClick);
+        }, { once: true });
+    }
+    
+    // --------------------------------------------------------------
+    // الانتقال إلى الصفحة الثانية
+    // --------------------------------------------------------------
+    function transitionToPage2() {
+        if (isTransitionDone) return;
+        isTransitionDone = true;
+        
+        document.querySelectorAll('.floating-heart').forEach(h => h.remove());
+        page1.classList.add('hidden-page');
+        page2.classList.remove('hidden-page');
+        
+        startFireworks();
+        burstSuperConfetti();
+        startFloatingPhotos();
+        initMusic();
+        
+        window.addEventListener('resize', () => {
+            if (fireworksActive && canvas) resizeCanvas();
+        });
+    }
+    
+    // --------------------------------------------------------------
+    // القلوب المتطايرة
+    // --------------------------------------------------------------
+    function createFloatingHeart() {
+        if (isTransitionDone || page1.classList.contains('hidden-page')) return;
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        const heartVariants = ['❤️', '💖', '💗', '💓', '💕', '💞', '🌸', '🌹', '💘', '💝'];
+        heart.innerHTML = heartVariants[Math.floor(Math.random() * heartVariants.length)];
+        heart.style.fontSize = Math.floor(Math.random() * 28 + 18) + 'px';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.bottom = '-20px';
+        heart.style.animationDuration = Math.random() * 4 + 3.5 + 's';
+        document.body.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove());
+    }
+    
+    function startHeartsRain() {
+        heartsInterval = setInterval(() => {
+            if (!isTransitionDone && !page1.classList.contains('hidden-page')) {
+                createFloatingHeart();
+                if (Math.random() > 0.6) setTimeout(() => createFloatingHeart(), 80);
+            } else if (isTransitionDone) clearInterval(heartsInterval);
+        }, 380);
+    }
+    
+    // --------------------------------------------------------------
+    // بدء التشغيل
+    // --------------------------------------------------------------
+    function init() {
+        countdownElement.innerText = formatTime(currentSeconds);
+        countUpInterval = setInterval(() => {
+            if (!isTransitionDone) updateCountUp();
+            else if (isTransitionDone && countUpInterval) clearInterval(countUpInterval);
+        }, 1000);
+        startHeartsRain();
+        page2.classList.add('hidden-page');
+        page1.classList.remove('hidden-page');
+        
+        if (currentSeconds === targetSeconds && !isTransitionDone) transitionToPage2();
+    }
+    
+    window.addEventListener('load', init);
+    window.addEventListener('beforeunload', () => {
+        if (countUpInterval) clearInterval(countUpInterval);
+        if (heartsInterval) clearInterval(heartsInterval);
+        if (floatingPhotosInterval) clearInterval(floatingPhotosInterval);
+        if (animationId) cancelAnimationFrame(animationId);
+        if (audio) audio.pause();
+    });
+</script>
+</body>
+</html>
